@@ -1,7 +1,5 @@
 # Tabora
 
-> **Idioma:** Português (BR) · [English](./README.en.md)
-
 **Tabora** é uma extensão para Chrome (Manifest V3, v1.1.0) que também roda como aplicação web em Next.js. Ela centraliza a organização de abas, a personalização visual de páginas por URL e ferramentas rápidas de inspeção sem depender da abertura do DevTools completo do navegador.
 
 ---
@@ -148,16 +146,6 @@ stateDiagram-v2
     Minimized --> Minimized: Troca de aba normal (move em modo idle)
   }
 ```
-
-### Estrutura de Diretórios
-
-- `app/` — rotas Next.js (`/`, `/popup`) e estilos globais.
-- `extension/` — entrypoints MV3 (`background/` com composition root, router, handlers, listeners e services; `content/` com content script).
-- `features/` — módulos isolados por domínio (`floating`, `popup`, `tabs`, `sessions`, `customization`, `collections`, `clipboard`, `developer`, `settings`, `profile`, `i18n`, `browser`).
-- `shared/` — `StorageService`, adaptadores Chrome, constantes de mensagens/chaves, hooks, i18n e componentes base de UI.
-- `scripts/` — build de produção da extensão (`dist/`), geração de ícones e verificadores de qualidade.
-- `images/` — diretório reservado para imagens e capturas visuais da documentação.
-
 ---
 
 ## Exemplo visual: como importar a extensão no navegador
@@ -168,83 +156,31 @@ Antes de seguir o passo a passo abaixo, veja como o processo aparece no Google C
 
    ![Ativar Modo do desenvolvedor e Carregar sem compactação em chrome://extensions](./images/chrome-developer-mode.jpg)
 
-2. **Selecione a pasta `dist` (3), confirme o cartão do Tabora e fixe o ícone na barra (4):**
+2. **Selecione a pasta `tabora-browser-extension` (3), confirme o cartão do Tabora e fixe o ícone na barra (4):**
 
-   ![Selecionar a pasta dist, confirmar o cartão Tabora e fixar na barra](./images/chrome-load-unpacked.jpg)
+   ![Selecionar a pasta, confirmar o cartão Tabora e fixar na barra](./images/chrome-load-unpacked.jpg)
 
 ---
 
 ## Como instalar e usar
 
-### Pré-requisitos
-- **Node.js** (versão LTS recomendada)
-- **pnpm** (`corepack enable` ou `npm i -g pnpm`)
-- **Google Chrome** ou navegador baseado em Chromium (**versão 116 ou superior**, exigida pelo `manifest.json`)
-
-### Passo a passo — Modo Extensão (Chrome)
-
-1. **Clone o repositório e entre na pasta do projeto:**
-   ```bash
-   git clone <url-do-repositorio>
-   cd tabora-extension
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   pnpm install
-   ```
-
-3. **Gere o pacote da extensão (`dist/`):**
-   ```bash
-   pnpm build:extension
-   ```
-   > Esse comando exporta a interface Next.js de forma estática, compila os scripts de background/content com TypeScript, adapta os assets para a CSP do Manifest V3 e gera tudo pronto dentro de `dist/`.
-
-4. **Abra a página de extensões do navegador:**
+1. **Abra a página de extensões do navegador:**
    - Na barra de endereços do Chrome, digite exatamente `chrome://extensions` e pressione **Enter**.
    - *(Em navegadores baseados em Chromium, o caminho equivalente também funciona: `edge://extensions` no Edge ou `brave://extensions` no Brave).*
 
-5. **Ative o Modo do desenvolvedor:**
+2. **Ative o Modo do desenvolvedor:**
    - No canto superior direito da tela, ligue a chave **Modo do desenvolvedor** (*Developer mode*) conforme indicado no marcador **1** da imagem acima.
    - Assim que ativar, uma barra superior aparecerá com o botão **Carregar sem compactação** (*Load unpacked*).
 
-6. **Importe a pasta `dist`:**
+3. **Importe a pasta `tabora-browser-extension`:**
    - Clique em **Carregar sem compactação** (*Load unpacked* — marcador **2**).
-   - Na janela de seleção de pasta, entre no diretório do projeto e selecione a pasta **`dist`** (por exemplo: `D:\Code\tabora-extension\dist` no Windows ou `~/tabora-extension/dist` no Linux/macOS — marcador **3**). Não selecione a pasta raiz do repositório, pois o `manifest.json` final pronto para execução fica dentro de `dist/`.
+   - Na janela de seleção de pasta, selecione a pasta raiz do repositório.
 
-7. **Confirme e fixe o Tabora na barra:**
+4. **Confirme e fixe o Tabora na barra:**
    - O cartão **Tabora 1.1.0** aparecerá ativado na lista (marcador **4**).
    - Clique no ícone de **quebra-cabeça** (Extensões) no canto superior direito do navegador e clique no **alfinete (Fixar)** ao lado de **Tabora** para mantê-lo visível na barra.
 
-> **Para atualizar após alterar o código:** rode `pnpm build:extension` novamente e clique no botão de recarregar (ícone de seta circular) dentro do cartão do Tabora em `chrome://extensions`.
-
 > **Nota sobre páginas restritas:** por regra de segurança do próprio Chrome, nenhuma extensão pode injetar painéis flutuantes em páginas internas (`chrome://`, `chrome-extension://`, Chrome Web Store). Nessas páginas, o Tabora recorre automaticamente ao popup padrão.
-
-### Passo a passo — Modo Web (Desenvolvimento de UI)
-
-Se você quiser visualizar ou desenvolver a interface rapidamente no navegador sem precisar recompilar a extensão a cada mudança:
-
-```bash
-pnpm install
-pnpm dev
-```
-
-- **Painel completo:** `http://localhost:3000`
-- **Popup / Float:** `http://localhost:3000/popup`
-
-No modo web, a persistência funciona normalmente usando `localStorage` via `StorageService`.
-
----
-
-## Scripts disponíveis
-
-| Comando | O que faz |
-|---|---|
-| `pnpm dev` | Inicia o servidor de desenvolvimento Next.js na porta `3000`. |
-| `pnpm build` | Executa o build padrão do Next.js (dispara `pnpm lint` antes via `prebuild`). |
-| `pnpm build:extension` | Gera o pacote completo da extensão MV3 na pasta `dist/`. |
-| `pnpm build:all` | Roda `pnpm lint`, `next build` e `build:extension` em sequência. |
-| `pnpm lint` | Executa o ESLint em `app`, `components`, `features`, `hooks`, `lib`, `shared` e `extension`. |
 
 ---
 
